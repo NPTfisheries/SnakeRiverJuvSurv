@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-07-16">
+
+<title>Simulations to assess juvenile survival modeling</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="survival_simulations_files/libs/clipboard/clipboard.min.js"></script>
+<script src="survival_simulations_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="survival_simulations_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="survival_simulations_files/libs/quarto-html/popper.min.js"></script>
+<script src="survival_simulations_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="survival_simulations_files/libs/quarto-html/anchor.min.js"></script>
+<link href="survival_simulations_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="survival_simulations_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="survival_simulations_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="survival_simulations_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="survival_simulations_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Simulations to assess juvenile survival modeling</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">July 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<p>We produced simulated datasets to assess the accuracy and precision of two models used to estimate the survival of juvenile Chinook salmon (<em>Oncorhynchus tshawytscha</em>) and steelhead (<em>O. mykiss</em>) during downstream migration from natal tributaries to Lower Granite Dam. Simulated mark-recapture datasets included four occasions, representing four opportunities to detect each individual fish. The first occasion represented a marking event, the second occasion represented a detection at an in-stream PIT tag array, the third occasion represented detection at Lower Granite Dam in either the spillway or the juvenile bypass system, and the final occasion represented detection downstream of Lower Granite Dam at hydrosystem facilities or PIT tag arrays in the lower Columbia River.</p>
+<p>Datasets were simulated under 36 scenarios representing varying numbers of marked fish, survival probabilities, and detection probabilities. The number of tagged fish was either 2000, 1000, or 500. Simulated survival was constant for the first two intervals and was either 0.75, 0.5, or 0.25. Survival for the final interval, representing the probability of survival downstream of Lower Granite Dam, was 0.50 for all scenarios. Detection probability was 1.0 for the first occasion (representing the marking event) and 0.5 for the final occasion (representing detection downstream of Lower Granite Dam) for all scenarios. Detection probability for the second and third occasions was 0.5 and 0.5; 0.25 and 0.25; 0.05 and 0.5; or 0.05 and 0.25. The probability of removal (i.e., censoring) due to transport or lethal sampling was set to 0.02 for all occasions following the marking event. We simulated datasets for all combinations of the number of marked fish, survival, and detection (Table 1), and we ran 500 iterations of each scenario.</p>
+<p>Each simulated dataset was analyzed using two models to estimate survival and detection probabilities. We fit a Cormack-Jolly-Seber (CJS) model <span class="citation" data-cites="seber1965 jolly1965">(<a href="#ref-jolly1965" role="doc-biblioref">Jolly 1965</a>; <a href="#ref-seber1965" role="doc-biblioref">Seber 1965</a>)</span> implemented using the <em>marked</em> package in R <span class="citation" data-cites="laake2013">(<a href="#ref-laake2013" role="doc-biblioref">Laake et al. 2013</a>)</span>. Survival <em>s</em> was allowed to vary freely by interval and detection probability <em>p</em> was allowed to vary freely by occasion. The CJS model estimates <em>s</em> for each interval and <em>p</em> for each occasion; however, the final estimates of <em>s</em> and <em>p</em> (representing survival and detection downstream of Lower Granite Dam) are confounded. We also fit a CJS model using an m-array approach, following the method of <span class="citation" data-cites="burnham1987">(<a href="#ref-burnham1987" role="doc-biblioref">Burnham et al. 1987</a>)</span>. The m-array CJS model estimates <em>s</em> and <em>p</em> varying by interval and occasion, respectively, and <span class="math inline">\(\lambda\)</span>, which represents the product of <em>s</em> and <em>p</em> for the final occasion.</p>
+<p>To assess accuracy and precision of survival and detection estimates, we compared the estimates to the true (simulated) values. We assessed the accuracy of estimates by calculating percent bias and root mean squared error. We calculated percent bias as:</p>
+<p><span class="math inline">\(\text{Percent bias} = \frac{\hat{y}_i- y_i}{y_i}*100\)</span>,</p>
+<p>where <span class="math inline">\(y_i\)</span> is the true (simulated) value and <span class="math inline">\(\hat{y}_i\)</span> is the estimated value. Root mean squared error (RMSE) was calculated for each metric and scenario as:</p>
+<p><span class="math inline">\(\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i- y_i)^2}\)</span>,</p>
+<p>where n is the number of iterations, <span class="math inline">\(y_i\)</span> is the true (simulated) value, and <span class="math inline">\(\hat{y}_i\)</span> is the estimated value.</p>
+<p>To assess precision, we examined the median width of the 95% confidence intervals among different scenarios as well as the 2.5 and 97.5 percentiles of the confidence interval width.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 1. Scenarios used to generate simulated datasets. Detection probabilities denote simluated values for the second and third occasions; survival probabilities denote simluated values for the first and second intervals. Detection probabilities for the first and fourth occasions were set to 1.0 and 0.5, respectively, for all scenarios. Survival probability for the final (third) interval was set to 0.5 for all scenarios.</caption>
+<colgroup>
+<col style="width: 11%">
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Scenario</th>
+<th style="text-align: right;">Number of marked fish</th>
+<th style="text-align: left;">Detection probabilities</th>
+<th style="text-align: left;">Survival probabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.75, 0.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: left;">0.25, 0.25</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>The CJS model fit using the <em>marked</em> package and the CJS model fit using the m-array approach produced nearly identical estimates for all parameters and all scenarios. Thus, we report results for the m-array model, because this model is of greatest interest for future work. We focus on the accuracy and precision of survival estimates, because survival is the parameter of interest; additionally, estimates of detection probability exhibited similar patterns among scenarios to survival estimates. The accuracy and precision of survival estimates decreased as simulated values of the number of tagged fish, survival probability, and detection probability decreased. When simulated detection probability was 0.5 for both the second and third occasions, estimates were accurate with high precision even when simulated survival was low (<em>s</em> = 0.25) and 500 fish were tagged. Accuracy remained high for most scenarios when simulated detection probability was 0.25 for the second and third occasions, with median survival estimates matching the simulated values (Figures 1 - 2) and percent bias centered near zero (Figure 4). However, in scenarios with simulated detection probability was 0.25 and 500 fish were tagged, simulations showed a higher probability of bias in survival estimates (Figures 3 - 4). Precision decreased when simulated detection decreased from 0.5 to 0.25 (Figure 5).</p>
+<p>When simulated detection probability was 0.05 on the second occasion, the accuracy and precision of survival estimates declined. Survival estimates were often biased when 500 or 1000 fish were tagged (Figures 2 - 3), with a portion of simulations resulting in underestimates of survival and another portion of simulations estimating survival near 1.0. Bias in survival estimates caused by very low detection probabilities may be reduced by tagging a larger number of fish (e.g., 2000 individuals; Figure 1). High survival also reduced bias in scenarios with low detection probability. Although a larger sample size may increase accuracy when detection probability is very low, confidence intervals were very broad. The median width of 95% confidence intervals around the point estimates of survival were &gt;0.50 in most scenarios with simulated detection probabilities of 0.05. Such high uncertainty may limit the utility of estimates for informing management decisions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 2. Estimates of survival probability from the CJS m-array model by scenario. Detection probability, the number of tagged fish, and survival probability indicate simulated values used to generate datasets. Mean and median estimates summarize the estimates of survival by scenario. Mean bias, median bias, and RMSE were calculated by comparing estimated survival to the simulated survival value.</caption>
+<colgroup>
+<col style="width: 5%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 3%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Scenario</th>
+<th style="text-align: left;">Detection probability</th>
+<th style="text-align: right;">Number of tagged fish</th>
+<th style="text-align: right;">Survival probability</th>
+<th style="text-align: right;">Mean estimate</th>
+<th style="text-align: right;">Median estimate</th>
+<th style="text-align: right;">Mean bias</th>
+<th style="text-align: right;">Median bias</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">Median width of 95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;">0.750</td>
+<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">0.089</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.195</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.757</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0.350</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.765</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">0.465</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.101</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.507</td>
+<td style="text-align: right;">0.502</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.208</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.519</td>
+<td style="text-align: right;">0.498</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.118</td>
+<td style="text-align: right;">0.386</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.526</td>
+<td style="text-align: right;">0.502</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.472</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">0.248</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.108</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.264</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">0.222</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.313</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.207</td>
+<td style="text-align: right;">0.433</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">0.257</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.268</td>
+<td style="text-align: right;">0.534</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.753</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.126</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.762</td>
+<td style="text-align: right;">0.752</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">0.271</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.765</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.479</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.770</td>
+<td style="text-align: right;">0.753</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.631</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.502</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">0.144</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.497</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.288</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.532</td>
+<td style="text-align: right;">0.498</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.172</td>
+<td style="text-align: right;">0.506</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.559</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">0.643</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.255</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.154</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.284</td>
+<td style="text-align: right;">0.258</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">0.329</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.374</td>
+<td style="text-align: right;">0.258</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">0.601</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.397</td>
+<td style="text-align: right;">0.270</td>
+<td style="text-align: right;">0.147</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.352</td>
+<td style="text-align: right;">0.778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.748</td>
+<td style="text-align: right;">0.744</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.177</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.750</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.096</td>
+<td style="text-align: right;">0.371</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">-0.008</td>
+<td style="text-align: right;">0.154</td>
+<td style="text-align: right;">0.639</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.771</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">-0.008</td>
+<td style="text-align: right;">0.163</td>
+<td style="text-align: right;">0.739</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.207</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">0.506</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.130</td>
+<td style="text-align: right;">0.405</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.571</td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">0.240</td>
+<td style="text-align: right;">0.680</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.611</td>
+<td style="text-align: right;">0.539</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">0.282</td>
+<td style="text-align: right;">0.837</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td style="text-align: left;">0.5, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.262</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">0.215</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">0.25, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;">0.255</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.439</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td style="text-align: left;">0.05, 0.5</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.487</td>
+<td style="text-align: right;">0.276</td>
+<td style="text-align: right;">0.237</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.453</td>
+<td style="text-align: right;">0.780</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td style="text-align: left;">0.05, 0.25</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.605</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.547</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-density-plot-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-density-plot-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-density-plot-1-1.png" class="img-fluid figure-img" width="1344">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-plot-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Density plots showing estimates of survival from the m-array CJS model for scenarios with 2000 tagged fish. The vertical dashed lines indicate the true (simulated) survival values. Four levels of detection probability are shown in the column headers, and three levels of survival are indicated by the row labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-density-plot-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-density-plot-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-density-plot-2-1.png" class="img-fluid figure-img" width="1344">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-plot-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Density plots showing estimates of survival from the m-array CJS model for scenarios with 1000 tagged fish. The vertical dashed lines indicate the true (simulated) survival values. Four levels of detection probability are shown in the column headers, and three levels of survival are indicated by the row labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-density-plot-3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-density-plot-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-density-plot-3-1.png" class="img-fluid figure-img" width="1344">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-plot-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Density plots showing estimates of survival from the m-array CJS model for scenarios with 500 tagged fish. The vertical dashed lines indicate the true (simulated) survival values. Four levels of detection probability are shown in the column headers, and three levels of survival are indicated by the row labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pct-bias-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pct-bias-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-pct-bias-plot-1.png" class="img-fluid figure-img" width="1152">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pct-bias-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The percent bias of survival estimates from the m-array CJS model by scenario. The simulated number of tagged fish is shown in the column headers, and the simulated survival probability is shown in the row labels. The simulated detection probabilities are indicated on the x-axis. The horizontal dashed line indicates a percent bias of zero, indicating accurate survival estimation.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rmse-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rmse-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-rmse-plot-1.png" class="img-fluid figure-img" width="1152">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rmse-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Root mean squared error (RMSE) for survival estimates from the m-array CJS model by scenario.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ci-width-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ci-width-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="survival_simulations_files/figure-html/fig-ci-width-plot-1.png" class="img-fluid figure-img" width="1344">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ci-width-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The median width of 95% confidence intervals for survival estimates from the m-array CJS model by scenario. The bars indicate the 2.5 and 97.5 percentiles of the confidence interval widths from each scenario.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-burnham1987" class="csl-entry" role="listitem">
+Burnham, K. P., D. R. Anderson, G. C. White, C. Brownie, and K. H. Pollock. 1987. Design and analysis methods for fish survival experiments based on release-recapture. American Fisheries Society, Bethesda, Maryland.
+</div>
+<div id="ref-jolly1965" class="csl-entry" role="listitem">
+Jolly, G. M. 1965. <a href="https://doi.org/10.2307/2333826">Explicit estimates from capture-recapture data with both death and immigration-stochastic model.</a> Biometrika 52.
+</div>
+<div id="ref-laake2013" class="csl-entry" role="listitem">
+Laake, J. L., D. S. Johnson, and P. B. Conn. 2013. <a href="https://doi.org/10.1111/2041-210X.12065">Marked: An r package for maximum likelihood and markov chain monte carlo analysis of capture<span></span>recapture data</a>. Methods in Ecology and Evolution 4(9):885–890.
+</div>
+<div id="ref-seber1965" class="csl-entry" role="listitem">
+Seber, G. A. 1965. <a href="https://doi.org/10.2307/2333827">A note on the multiple-recapture census.</a> Biometrika 52.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

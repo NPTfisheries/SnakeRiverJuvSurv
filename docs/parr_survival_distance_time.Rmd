@@ -970,7 +970,8 @@ surv_travel_time <- survival_df %>%
   left_join(median_travel_time, by = c("year", "from_site", "to_site")) %>%
   mutate(mort_day = (1 - phi)/median, 
          mort_ucl = (1 - lcl)/median,
-         mort_lcl = (1 - ucl)/median)
+         mort_lcl = (1 - ucl)/median) %>%
+  filter(sample > 1)
 
 travel_survival_fig <- surv_travel_time %>%
   ggplot(aes(x = median, y = phi)) + 
@@ -1019,7 +1020,7 @@ daily_mort_dat <- surv_travel_time %>%
   filter(!is.na(mort_day))
 
 daily_mort_plot_list <- daily_mort_dat %>%
-  filter(mort_day < 8) %>%
+  filter(mort_day < 0.4) %>%
     mutate(mpg = as.character(mpg)) %>%
     group_split(mpg) %>%
   map(~ ggplot(.x, aes(x = reorder_within(int_label, interval, release_group), y = mort_day*100)) + 
@@ -1028,7 +1029,7 @@ daily_mort_plot_list <- daily_mort_dat %>%
     plot_theme + 
     scale_x_reordered() +
     facet_wrap_paginate(~fct_inorder(release_group), scales = "free", ncol = 3, nrow = 3, page = 1) +
-    scale_y_continuous(limits = c(0, NA)) +
+    #scale_y_continuous(limits = c(0, 15)) +
     scale_color_viridis_d(option = "viridis") +
     scale_fill_viridis_d(option = "viridis") +
     scale_shape_manual(values = c(21, 22), name = "Season") +
@@ -1043,11 +1044,7 @@ daily_mort_plot_list <- daily_mort_dat %>%
 
 names(daily_mort_plot_list) <- c("Dry Clearwater", "Grande Ronde/Imnaha", "MF Salmon", "SF Salmon", "Wet Clearwater")
 
-# surv_travel_time %>% 
-#   #filter(mort_day < 8) %>%
-#   mutate(type = if_else(to_site == "LGR", "lgr", "other")) %>%
-#   ggplot(aes(x = mort_day)) + 
-#   geom_density(aes(color = type))
+  
 ```
 
 ### Travel time
@@ -1208,7 +1205,8 @@ mort_km_plot_list <- dist_surv_dat %>%
     geom_point(size = 4, aes(fill = year, shape = mark_season), position = position_dodge(width = 0.2)) + 
     scale_x_reordered() +
     plot_theme + 
-    facet_wrap_paginate(~fct_inorder(release_group), scales = "free", ncol = 3, nrow = 4, page = 1) +
+    facet_wrap_paginate(~fct_inorder(release_group), scales = "free_x", ncol = 3, nrow = 4, page = 1) +
+    scale_y_continuous(limits = c(0, 5)) +
     scale_color_viridis_d(option = "viridis") +
     scale_fill_viridis_d(option = "viridis") +
     scale_shape_manual(values = c(21, 22), name = "Season") +
@@ -1225,56 +1223,132 @@ names(mort_km_plot_list) <- c("Dry Clearwater", "Grande Ronde/Imnaha", "MF Salmo
 
 #calculate km/day
 
-km_day <- dist_surv %>% 
-  select(from_site, to_site, interval, dist_km, phi, year, mort_km) %>%
-  left_join(travel_time_df, by = c("from_site", "to_site", "year")) %>%
-  mutate(travel_time_numeric = as.numeric(travel_time)/86400) %>%
-  mutate(km_day = dist_km/travel_time_numeric) %>%
-  filter(km_day < 250)
+median_travel_rate <- surv_travel_time %>%
+  left_join(pairwise_dist, by = c("to_site", "from_site")) %>%
+  mutate(km_day = dist_km/median, 
+         mort_km = (1 - phi)/dist_km)
 
-# ggplot(km_day, aes(x = km_day)) + 
-#   geom_histogram()
-
-# ggplot(km_day, aes(x = km_day, y = mort_km*100)) + 
-#   geom_point(aes(fill = year), size = 4, shape = 21, alpha = 0.5) + 
-#   plot_theme + 
-#   xlab("Travel rate (km/day)") + 
-#   ylab("Mortality/km (%)") + 
-#   scale_x_continuous(limits = c(0, 150)) + 
-#   scale_y_continuous(limits = c(0, 16)) + 
-#   scale_fill_viridis_d(option = "viridis")
-
-
-median_emigration <- km_day %>%
-  group_by(release_site, from_site, to_site, year) %>%
-  summarise(med_emigration = median(km_day), phi = median(phi), mort_km = median(mort_km), .groups = "drop_last")
-
-travel_rate_survival_fig <- ggplot(median_emigration, aes(x = med_emigration, y = phi)) + 
+travel_rate_survival_fig <- ggplot(median_travel_rate, aes(x = km_day, y = phi)) + 
   geom_point(aes(fill = year), size = 4, shape = 21) + 
   plot_theme + 
   xlab("Median travel rate (km/day)") + 
   ylab("Estimated reach-specific survival") + 
-  labs(fill = "Year") + 
+  labs(fill = "Year")+ 
   scale_x_continuous(limits = c(0, 50)) + 
   scale_y_continuous(limits = c(0, 1)) + 
   scale_fill_viridis_d(option = "viridis")
 
-km_day_plot <- km_day %>%
+# km_day_plot <- km_day %>%
+#     unite(col = "int_label", from_site, to_site, sep = " to ", remove = FALSE) %>%
+#     mutate(interval = as.numeric(interval)) %>%
+#     mutate(int_label = fct_reorder(int_label, interval)) %>%
+#     ggplot(aes(x = int_label, y = km_day)) + 
+#     #geom_errorbar(aes(ymin = lcl, ymax = ucl, color = year), width = 0.1, linewidth = 1, position = position_dodge(width = 0.2)) +
+#     geom_point(size = 4, shape = 21, aes(fill = year), position = position_dodge(width = 0.2)) + 
+#     plot_theme + 
+#     facet_wrap_paginate(~fct_inorder(release_site), scales = "free", ncol = 4, nrow = 2, page = 2) +
+#     #scale_y_continuous(limits = c(0, 1)) + 
+#     scale_color_viridis_d(option = "viridis") +
+#     scale_fill_viridis_d(option = "viridis") +
+#     theme(strip.background = element_rect(fill = "grey", color = "black"), 
+#           axis.text.x = element_text(angle = 45, hjust = 1)) + 
+#     ylab("Survival") + 
+#     xlab(" ")
+
+travel_rate_dat <- median_travel_rate %>%
     unite(col = "int_label", from_site, to_site, sep = " to ", remove = FALSE) %>%
-    mutate(interval = as.numeric(interval)) %>%
-    mutate(int_label = fct_reorder(int_label, interval)) %>%
-    ggplot(aes(x = int_label, y = km_day)) + 
-    #geom_errorbar(aes(ymin = lcl, ymax = ucl, color = year), width = 0.1, linewidth = 1, position = position_dodge(width = 0.2)) +
-    geom_point(size = 4, shape = 21, aes(fill = year), position = position_dodge(width = 0.2)) + 
+    mutate(interval = as.numeric(interval))
+
+travel_rate_plot_list <- travel_rate_dat %>% 
+    mutate(mpg = as.character(mpg)) %>%
+    group_split(mpg) %>%
+  map(~ ggplot(.x,aes(x = reorder_within(int_label, interval, release_group), y = phi/km_day)) + 
+    #geom_errorbar(aes(ymin = mort_lcl*100, ymax = ucl*100, color = year), width = 0.1, linewidth = 1, position = position_dodge(width = 0.2)) +
+    geom_point(size = 4, aes(fill = year, shape = mark_season), position = position_dodge(width = 0.2)) + 
+    scale_x_reordered() +
     plot_theme + 
-    facet_wrap_paginate(~fct_inorder(release_site), scales = "free", ncol = 4, nrow = 2, page = 2) +
-    #scale_y_continuous(limits = c(0, 1)) + 
+    facet_wrap_paginate(~fct_inorder(release_group), scales = "free", ncol = 3, nrow = 4, page = 1) +
+    scale_y_continuous(limits = c(0, NA)) +
     scale_color_viridis_d(option = "viridis") +
     scale_fill_viridis_d(option = "viridis") +
+    scale_shape_manual(values = c(21, 22), name = "Season") +
+    labs(fill = "Year") +  
+     guides(fill = guide_legend(override.aes = list(shape = 21)), linetype = "none") +
     theme(strip.background = element_rect(fill = "grey", color = "black"), 
-          axis.text.x = element_text(angle = 45, hjust = 1)) + 
-    ylab("Survival") + 
-    xlab(" ")
+          axis.text.x = element_text(angle = 45, hjust = 1), 
+          legend.position = "top") + 
+    ylab("Survival/travel rate") + 
+    xlab(" ") + 
+    ggtitle(unique(.x$mpg)))
+
+
+
+mort_day_reach <- median_travel_rate %>%
+  filter(!release_group %in% c("LOONC", "CHAMBC", "ELKC")) %>%
+  mutate(reach_type = if_else(interval == 1, "first", 
+                              if_else(to_site == "LGR", "last", 
+                                      "middle"))) %>%
+  mutate(reach_type = as.factor(reach_type), 
+         reach_type = fct_relevel(reach_type, c("first", "middle", "last"))) %>%
+  filter(mort_day < 0.4) %>%
+  ggplot(aes(x = reach_type, y = mort_day*100)) + 
+  geom_boxplot(outlier.shape = NA) + 
+  geom_point(aes(color = mpg), position = position_jitter(width = 0.1), size = 2, alpha = 0.7) + 
+  plot_theme + 
+  xlab("Reach") + 
+  ylab("Mortality per day (%)") + 
+  scale_y_continuous(limits = c(0, 25)) + 
+  labs(color = "MPG") + 
+  scale_x_discrete(labels = c("first" = "First", 
+                              "middle" = "Middle", 
+                              "last" = "Last"))
+
+mort_km_reach <- median_travel_rate %>%
+  filter(!release_group %in% c("LOONC", "CHAMBC", "ELKC")) %>%
+  mutate(reach_type = if_else(interval == 1, "first", 
+                              if_else(to_site == "LGR", "last", 
+                                      "middle"))) %>%
+  mutate(reach_type = as.factor(reach_type), 
+         reach_type = fct_relevel(reach_type, c("first", "middle", "last"))) %>%
+  ggplot(aes(x = reach_type, y = mort_km*100)) + 
+  geom_boxplot(outlier.shape = NA) + 
+  geom_point(aes(color = mpg), position = position_jitter(width = 0.1), size = 2, alpha = 0.7) + 
+  plot_theme + 
+  xlab("Reach") + 
+  ylab("Mortality per km (%)") + 
+  scale_y_continuous(limits = c(0, 20)) + 
+  labs(color = "MPG") + 
+  scale_x_discrete(labels = c("first" = "First", 
+                              "middle" = "Middle", 
+                              "last" = "Last"))
+
+km_day_reach <- median_travel_rate %>%
+  filter(km_day < 50) %>%
+  filter(!release_group %in% c("LOONC", "CHAMBC", "ELKC")) %>%
+  mutate(reach_type = if_else(interval == 1, "first", 
+                              if_else(to_site == "LGR", "last", 
+                                      "middle"))) %>%
+  mutate(reach_type = as.factor(reach_type), 
+         reach_type = fct_relevel(reach_type, c("first", "middle", "last"))) %>%
+  select(from_site, to_site, reach_type, km_day, mpg) %>% 
+  distinct() %>%
+  ggplot(aes(x = reach_type, y = km_day)) + 
+  geom_boxplot(outlier.shape = NA) + 
+  geom_point(aes(color = mpg), position = position_jitter(width = 0.1), size = 2, alpha = 0.7) + 
+  plot_theme + 
+  xlab("Reach") + 
+  ylab("Travel rate (km/day)") + 
+  scale_y_continuous(limits = c(0, 50)) + 
+  labs(color = "MPG") + 
+  scale_x_discrete(labels = c("first" = "First", 
+                              "middle" = "Middle", 
+                              "last" = "Last"))
+
+reach_comparison_fig <- ggarrange(mort_km_reach + ggtitle("A"), 
+                                  mort_day_reach + ggtitle("B"), 
+                                  km_day_reach + ggtitle("C"), align = "hv", common.legend = TRUE, 
+                                  legend = "top", ncol = 1)
+
 ```
 
 ### Travel distance
@@ -1296,5 +1370,10 @@ travel_rate_survival_fig
 ```
 
 
+```{r, fig.width = 8, fig.height = 16, fig.cap = "(A) Mortality per kilometer, (B) mortality per day, and (C) median travel rate by reach type for juvenile sp/sum Chinook salmon. The first reach indicates the reach from the tagging location to the first downstream array, the last reach indicates the reach immediately upstream of Lower Granite Dam, and all other reaches are classsified as middle reaches." }
+
+reach_comparison_fig
+
+```
 
 

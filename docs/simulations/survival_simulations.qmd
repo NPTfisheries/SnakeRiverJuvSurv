@@ -1,16 +1,46 @@
 ---
 title: "Simulations to assess juvenile survival modeling"
-author: "Michelle A. Briggs, Ryan N. Kinzer"
-date: July 16, 2026
-format:
-  html:
-    embed-resources: true
-editor: visual
-editor_options: 
-  chunk_output_type: console
-bibliography: references.bib
-link-citations: TRUE
+author:
+- Michelle Briggs:
+    email: michelleb@nezperce.org
+    institute: npt_mccall
+    correspondence: yes
+- Ryan N. Kinzer:
+    email: ryank@nezperce.org
+    institute: npt_mccall
+    correspondence: yes
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+output:
+  bookdown::html_document2:
+    theme: cerulean
+    toc: yes
+    toc_depth: 4
+    toc_float:
+      collapsed: no
+      smooth_scroll: yes
+    number_sections: yes
+    css: "../templates/styles.css"
+    pandoc_args:
+    - "--lua-filter=../templates/scholarly-metadata.lua"
+    - "--lua-filter=../templates/author-info-blocks.lua"
+    - "--lua-filter=../templates/pagebreak.lua"
+  # bookdown::word_document2:
+  #   toc: yes
+  #   toc_depth: 4
+  #   reference_docx: "../templates/Word_template_draft.docx"
+institute:
+- npt_mccall: Nez Perce Tribe, Department of Fisheries Resources Management, 14054 Burr Dr., McCall, Idaho, 83638, USA
+csl: "docs/american-fisheries-society.csl"
+bibliography:
+- docs/references.bib
+link-citations: true
+always_allow_html: yes
+
+
 ---
+
+
+
 
 ```{r setup, include = FALSE}
 
@@ -32,9 +62,9 @@ library(ggpubr)
 library(ggh4x)
 library(knitr)
 
-plot_theme <- readRDS("plot_theme_v2.RDS")
+plot_theme <- readRDS("docs/plot_theme_v2.RDS")
 
-source('./scripts/run_cjs_model_set.R')
+source("scripts/run_cjs_model_set.R")
 
 ```
 
@@ -136,7 +166,7 @@ saveRDS(sim_output_4occ, file = "data/juv_survival_sim_output_4occasion_070626.R
 ```
 
 ```{r output-format, include = FALSE}
-sim_output <- readRDS("juv_survival_sim_output_4occasion_070626.RDS")
+sim_output <- readRDS("data/juv_survival_sim_output_4occasion_070626.RDS")
 
 head(sim_output)  
 

@@ -43,10 +43,10 @@ project_years = crossing(
 )
 
 # optionally, create a custom tibble
-# project_years = tribble(
-#   ~project_code, ~year,
-#   "CDR", 2025L,
-# )
+project_years = tribble(
+  ~project_code, ~year,
+  "CDR", 2025L,
+)
 
 #--------------
 # CACHE OPTIONS

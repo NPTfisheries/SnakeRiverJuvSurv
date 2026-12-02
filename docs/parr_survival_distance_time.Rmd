@@ -22,16 +22,16 @@ output:
     number_sections: yes
     #css: "../templates/styles.css"
     pandoc_args:
-     - "--lua-filter=templates/scholarly-metadata.lua"
-     - "--lua-filter=templates/author-info-blocks.lua"
-     - "--lua-filter=templates/pagebreak.lua"
+     - "--lua-filter=../templates/scholarly-metadata.lua"
+     - "--lua-filter=../templates/author-info-blocks.lua"
+     - "--lua-filter=../templates/pagebreak.lua"
   # bookdown::word_document2:
   #   toc: yes
   #   toc_depth: 4
   #   reference_docx: "../templates/Word_template_draft.docx"
 institute:
 - npt_mccall: Nez Perce Tribe, Department of Fisheries Resources Management, 14054 Burr Dr., McCall, Idaho, 83638, USA
-csl: "templates/american-fisheries-society.csl"
+csl: "../templates/american-fisheries-society.csl"
 always_allow_html: yes
 editor_options: 
   chunk_output_type: console
@@ -64,7 +64,9 @@ bibliography: references.bib
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE)
 ```
 
-```{r, include = FALSE}
+```{r packages, include = FALSE}
+
+#setwd("C:/Users/michelleb/OneDrive - nezperce365/github/SnakeRiverJuvSurv")
 
 #remotes::install_github("ryankinzer/PITmodelR", ref = "dev", build_vignettes = F, force = T)
 #remotes::install_github("KevinSee/PITcleanr", build_vignettes = TRUE)
@@ -87,18 +89,18 @@ library(htmltools)
 library(sf)
 library(tigris)
 
-plot_theme <- readRDS("templates/plot_theme_v2.RDS")
+plot_theme <- readRDS("plot_theme_v2.RDS")
 
-source('./scripts/run_cjs_model_set.R')
+source('../scripts/run_cjs_model_set.R')
 ```
 
 
-```{r}
+```{r read-data}
 #read in Johnson Creek RST estimates
 year <- seq(2021, 2024, by = 1)
 
 johtrp <- setNames(
-  lapply(year, function(y) readRDS(paste0("output/estimates/summer_JOHTRP_", y, ".RDS"))),
+  lapply(year, function(y) readRDS(paste0("../output/estimates/summer_JOHTRP_", y, ".RDS"))),
   paste0("johtrp_", year)
 )
 
@@ -109,20 +111,20 @@ johtrp <- setNames(
 
 year <- seq(2021, 2025, by = 1)
 parr_estimates <- setNames(
-  lapply(year, function(y) readRDS(paste0("output/estimates/parr", y, ".RDS"))),
+  lapply(year, function(y) readRDS(paste0("../output/estimates/parr", y, ".RDS"))),
   paste0("estimates_", year)
 )
 
 #and ch for 2021 - 2024
 ch_parr <- setNames(
-  lapply(year, function(y) readRDS(paste0("output/estimates/ch_parr_", y, ".RDS"))),
+  lapply(year, function(y) readRDS(paste0("../output/estimates/ch_parr_", y, ".RDS"))),
   paste0("ch_parr_", year)
 )
 
 
 ```
 
-```{r}
+```{r format-data}
 
 #define MPGS
 gri <- c("BEAR6C", "HURRIC", "WALLOR", "CATHEC", "LOSTIR", "IMNAHR", "MINAMR", "GRAND2", "CATCNF", "CATCSF", "CATHEC", "MINAMR") 
@@ -434,14 +436,14 @@ obs_tbl <- tibble(
 ```
 
 
-```{r, message=F, warning=F}
+```{r map, message=F, warning=F}
 #map showing 2025 sites
 
 mrr_meta <- queryMRRMeta()
 int_meta <- queryInterrogationMeta()
 
-flowline <- readRDS("shiny/shiny_data/snake_river_flowline_NHD.RDS")
-huc4 <- read_sf(dsn = "shiny/shiny_data/WBDHU4.shp", layer = "WBDHU4", crs = 4326)
+flowline <- readRDS("../shiny/shiny_data/snake_river_flowline_NHD.RDS")
+huc4 <- read_sf(dsn = "../shiny/shiny_data/WBDHU4.shp", layer = "WBDHU4", crs = 4326)
 
 watershed_boundary <- huc4 %>% filter(name == "Lower Snake")
 
@@ -595,7 +597,7 @@ map <- ggplot() +
 ```
 
 
-```{r}
+```{r johns}
 #compare Johnson Creek RST estimates to JC parr tagging estimates
 johtrp_phi_list <- map(johtrp, "phi")
 johtrp_phi_df <- bind_rows(johtrp_phi_list, .id = "year") %>%
@@ -630,19 +632,19 @@ ggplot(aes(x = int_label, y = phi)) +
 
 ### Comparison to RST
 
-```{r, fig.width=10, fig.height = 5, fig.cap = "Estimated reach-specific survival for juvenile sp/sum Chinook salmon tagged in Johnson Creek from 2021 - 2025. From 2021 - 2024, fish were captured using a rotary screw trap, and in 2025 fish were captured by backpack electrofishing."}
+```{r johns-fig, fig.width=10, fig.height = 5, fig.cap = "Estimated reach-specific survival for juvenile sp/sum Chinook salmon tagged in Johnson Creek from 2021 - 2025. From 2021 - 2024, fish were captured using a rotary screw trap, and in 2025 fish were captured by backpack electrofishing."}
 fig_johnson_creek
 ```
 
 ### Sample sizes
 
 
-```{r, fig.width = 10, fig.height=10}
+```{r map-fig, fig.width = 10, fig.height=10}
 #map
 ```
 
 
-```{r}
+```{r sample-size}
 #summarize number of tags per release group and number of detections per site by year for parr tagging
 #2021 - 2025
 
@@ -769,7 +771,7 @@ n_detect_site_wide %>%
 ```
 
 
-```{r, fig.cap="Cumulative emigration timing of juvenile sp/sum Chinook salmon during downstream migration at each in-stream array and at Lower Granite Dam. Each color represents a unique release group."}
+```{r emigration-fig, fig.cap="Cumulative emigration timing of juvenile sp/sum Chinook salmon during downstream migration at each in-stream array and at Lower Granite Dam. Each color represents a unique release group."}
 #emigration timing
 
 plot_dropdown <- function(plot_list, label, caption,
@@ -819,7 +821,7 @@ plot_dropdown(emigration_timing_plot_list, width = 12, height = 16, dpi = 300,
 
 
 
-```{r}
+```{r initial-figs}
 #initial figures
 
 #will want to separate by MPG eventually, too many panels
@@ -920,7 +922,7 @@ plot_dropdown(cumulative_plot_list, width = 12, height = 14, dpi = 300,
 ```
 
 
-```{r, warning = F, message = F}
+```{r travel-timing, warning = F, message = F}
 #travel timing
 
 #We are pooling travel timing from all release groups to each reach
@@ -1049,24 +1051,24 @@ names(daily_mort_plot_list) <- c("Dry Clearwater", "Grande Ronde/Imnaha", "MF Sa
 
 ### Travel time
 
-```{r, fig.width=10, fig.height = 7, fig.cap= "The median travel time in days per reach and the estimated reach specific survival rate for juvenile sp/sum Chinook salmon in the Snake River basin."}
+```{r travel-fig, fig.width=10, fig.height = 7, fig.cap= "The median travel time in days per reach and the estimated reach specific survival rate for juvenile sp/sum Chinook salmon in the Snake River basin."}
 travel_survival_fig
 ```
 
-```{r, fig.width=12, fig.height=15, fig.cap = "The estimated percent mortality by day by reach and release group for juvenile sp/sum Chinook salmon."}
+```{r travel-time-fig-list, fig.width=12, fig.height=15, fig.cap = "The estimated percent mortality by day by reach and release group for juvenile sp/sum Chinook salmon."}
 plot_dropdown(med_travel_time_plot_list, width = 12, height = 12, dpi = 300, 
               label = "travel-time",
               caption = "The median travel time by reach for juvenile sp/sum Chinook salmon. Error bars indicate 25th and 75th percentiles.")
 ```
 
-```{r, fig.width=12, fig.height=15, fig.cap = "The estimated percent mortality by day by reach and release group for juvenile sp/sum Chinook salmon."}
+```{r daily-mort-fig, fig.width=12, fig.height=15, fig.cap = "The estimated percent mortality by day by reach and release group for juvenile sp/sum Chinook salmon."}
 plot_dropdown(daily_mort_plot_list, width = 12, height = 12, dpi = 300, 
               label = "daily-mortality",
               caption = "The estimated percent mortality by day by reach and release group for juvenile sp/sum Chinook salmon.")
 ```
 
 
-```{r}
+```{r travel-distance}
 #distance between sites
 
 mrr_meta <- queryMRRMeta()
@@ -1282,6 +1284,8 @@ travel_rate_plot_list <- travel_rate_dat %>%
     ggtitle(unique(.x$mpg)))
 
 
+names(travel_rate_plot_list) <- c("Dry Clearwater", "Grande Ronde/Imnaha", "MF Salmon", "SF Salmon", "Wet Clearwater")
+
 
 mort_day_reach <- median_travel_rate %>%
   filter(!release_group %in% c("LOONC", "CHAMBC", "ELKC")) %>%
@@ -1353,27 +1357,32 @@ reach_comparison_fig <- ggarrange(mort_km_reach + ggtitle("A"),
 
 ### Travel distance
 
-```{r, fig.width = 10, fig.height = 6, fig.cap = "The length of the reach (km) and the estimated reach-specific survival of juvenile sp/sum Chinook salmon. Reach-specific survival was estimated for each release group, so there are multiple survival estimates associated with some reaches."}
+```{r dist-fig, fig.width = 10, fig.height = 6, fig.cap = "The length of the reach (km) and the estimated reach-specific survival of juvenile sp/sum Chinook salmon. Reach-specific survival was estimated for each release group, so there are multiple survival estimates associated with some reaches."}
 dist_survival_fig
 ```
 
 
-```{r, fig.width = 12, fig.height = 14, fig.cap = "Estimated percent mortality per kilometer for juvenile sp/sum Chinook salmon during downstream migration."}
+```{r mort-km-fig, fig.width = 12, fig.height = 14, fig.cap = "The estimated percent mortality per kilometer for juvenile sp/sum Chinook salmon during downstream migration."}
 plot_dropdown(mort_km_plot_list, width = 12, height = 16, dpi = 300, 
               label = "mortality-km",
-              caption = "Estimated percent mortality per kilometer for juvenile sp/sum Chinook salmon during downstream migration.")
+              caption = "The estimated percent mortality per kilometer for juvenile sp/sum Chinook salmon during downstream migration.")
 ```
 
 
-```{r, fig.width = 10, fig.height = 6, fig.cap = "The median travel rate (km/day) and the estimated survival of juvenile sp/sum Chinook salmon for each reach."}
+```{r travel-rate-fig, fig.width = 10, fig.height = 6, fig.cap = "The median travel rate (km/day) and the estimated survival of juvenile sp/sum Chinook salmon for each reach."}
 travel_rate_survival_fig
 ```
 
 
-```{r, fig.width = 8, fig.height = 16, fig.cap = "(A) Mortality per kilometer, (B) mortality per day, and (C) median travel rate by reach type for juvenile sp/sum Chinook salmon. The first reach indicates the reach from the tagging location to the first downstream array, the last reach indicates the reach immediately upstream of Lower Granite Dam, and all other reaches are classsified as middle reaches." }
+```{r reach-comp-fig, fig.width = 8, fig.height = 16, fig.cap = "(A) Mortality per kilometer, (B) mortality per day, and (C) median travel rate by reach type for juvenile sp/sum Chinook salmon. The first reach indicates the reach from the tagging location to the first downstream array, the last reach indicates the reach immediately upstream of Lower Granite Dam, and all other reaches are classsified as middle reaches." }
 
 reach_comparison_fig
 
 ```
 
 
+```{r travel-rate-fig-list, fig.width = 12, fig.height = 14, fig.cap = "The estimated reach-specific survival divided by the median travel rate (km/day) for juvenile sp/sum Chinook salmon during downstream migration."}
+plot_dropdown(travel_rate_plot_list, width = 12, height = 16, dpi = 300, 
+              label = "travel-rate-survival",
+              caption = "The estimated reach-specific survival divided by the median travel rate (km/day) for juvenile sp/sum Chinook salmon during downstream migration.")
+```

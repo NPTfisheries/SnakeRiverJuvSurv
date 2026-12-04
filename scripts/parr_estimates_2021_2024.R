@@ -499,7 +499,7 @@ obs_tbl <- tibble(
 
 activity <- "parr"
 
-tag_yr <- 2025
+tag_yr <- 2022
 
 #run this for each year separately
 
@@ -527,8 +527,9 @@ ggplot(mark_df, aes(x = event_date)) +
   facet_wrap(~release_site, scale = "free_y")
 
 #filter for summer tagging only
+#for some NE OR sites, summer tagging extends into the first few days of September
 mark_df <- mark_df %>%
-  filter(event_date <= paste0(tag_yr, '-08-31') & event_date >= paste0(tag_yr, '-07-01'))
+  filter(event_date <= paste0(tag_yr, '-09-05') & event_date >= paste0(tag_yr, '-07-01'))
 
 mark_by_site <- mark_df %>% 
   group_by(release_site) %>%
@@ -539,8 +540,6 @@ sample_size <- mark_by_site$release_site
 
 spp <- c('12W', '11W') #wild spring/summer chinook
 
-#could specify this manually, but for now we'll use what's in the dataset     
-mark_site <- unique(mark_df$release_site)
 
 
 # list of tag_ids to use as marks
@@ -614,6 +613,15 @@ ch_long <- ch_df %>%
             by = 'tag_code') %>%
   #filter out returning adults by limiting observations to the calendar year following tagging
   filter(first_obs <= paste0(tag_yr+1, '-12-31')) 
+
+#recode KNOXB as SALRSF
+#have to recode the release site as well as the first obs_site
+ch_long <- ch_long %>%
+  mutate(release_site = if_else(release_site == "KNOXB", "SALRSF", release_site)) %>%
+  mutate(obs_site = if_else(obs_site == "KNOXB", "SALRSF", obs_site))
+
+#could specify this manually, but for now we'll use what's in the dataset     
+mark_site <- unique(ch_long$release_site)
 
 ggplot(ch_long, aes(x = first_obs)) +
   geom_histogram() +
